@@ -13,9 +13,9 @@ public class Main {
         checkSign(2147483647,1,0); // проверка на переполнение int
         checkSign(-45,5,-2);
         System.out.println("/// METHOD 3 ///");
-        setColor(); // TODO
+        setColor();
         System.out.println("/// METHOD 4 ///");
-        compareNumbers(); // TODO
+        compareNumbers();
         System.out.println("/// METHOD 5 ///");
         addOrSubtractAndPrint(5, -15, true);
         addOrSubtractAndPrint(5, -15, false);
@@ -23,31 +23,41 @@ public class Main {
 
 
         Scanner scanner = new Scanner(System.in);
-        System.out.println("Введите число от 1 до 5:");
-        int numMethod = scanner.nextInt();
-        if(numMethod>=1 && numMethod<=5) {System.out.println("/// METHOD "+numMethod+" ///");}
-        if(numMethod == 1) {
-            greetings();
-        }
-        if(numMethod == 2) {
-            a = ((int)(Math.random() * 200)) - 100;
-            b = ((int)(Math.random() * 200)) - 100;
-            c = ((int)(Math.random() * 200)) - 100;
+        while(true) {
+            System.out.println("Введите число от 1 до 5 (0 => выход):");
+            int numMethod = scanner.nextInt();
+            if (numMethod >= 1 && numMethod <= 5) {
+                System.out.println("/// METHOD " + numMethod + " ///");
+            }
+            else if(numMethod == 0) break;
+            else continue;
 
-            checkSign(a,b,c);
-        }
-        if(numMethod == 3) {
-            setColor();
-        }
-        if(numMethod == 4) {
-            compareNumbers();
-        }
-        if(numMethod == 5) {
-            a = ((int)(Math.random() * 200)) - 100;
-            b = ((int)(Math.random() * 200)) - 100;
-            //isInc = (boolean)((int)Math.random()*100); // TODO
-            addOrSubtractAndPrint(a, b, true);
-        }
+            if (numMethod == 1) {
+                greetings();
+            }
+            if (numMethod == 2) {
+                a = ((int) (Math.random() * 200)) - 100;
+                b = ((int) (Math.random() * 200)) - 100;
+                c = ((int) (Math.random() * 200)) - 100;
+
+                checkSign(a, b, c);
+            }
+            if (numMethod == 3) {
+                a = (int) (Math.random() * 30);
+                setColor(a);
+            }
+            if (numMethod == 4) {
+                a = ((int) (Math.random() * 200)) - 100;
+                b = ((int) (Math.random() * 200)) - 100;
+                compareNumbers(a,b);
+            }
+            if (numMethod == 5) {
+                a = ((int) (Math.random() * 200)) - 100;
+                b = ((int) (Math.random() * 200)) - 100;
+                isInc = Math.random() < 0.5; // нагуглено
+                addOrSubtractAndPrint(a, b, isInc);
+            }
+        } // while
 
     }
 
@@ -72,6 +82,10 @@ public class Main {
 
     public static void setColor(){
         int data = 10;
+        setColor(data);
+    }
+
+    public static void setColor(int data) {
         String comment;
 
         comment = "Зелёный";
@@ -79,12 +93,17 @@ public class Main {
         if (data >10 && data <=20) {comment="Жёлтый";} //else if (data <=20 ) {comment="Жёлтый";}
 
         System.out.println(data + " - это " + comment);
-
     }
+
+
 
     public static void compareNumbers(){
         int a=-4;
         int b=50;
+        compareNumbers(a,b);
+    }
+
+    public static void compareNumbers(int a,int b){
         String comment;
 
         comment="a<b";
@@ -92,6 +111,8 @@ public class Main {
 
         System.out.println("{"+a+","+b+"} => " + comment);
     }
+
+
 
     public static void addOrSubtractAndPrint(int initValue, int delta, boolean increment){
         long res;
