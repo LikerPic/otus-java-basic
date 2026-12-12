@@ -37,8 +37,8 @@ public class Main {
         long sum;
 
         sum=0;
-        for(int i=0;i<a.length;i++){
-            if(a[i]>5) sum+=(long)a[i];
+        for(int i=0;i<a.length;i++){ // IDE предлагает здесь использовать расширенный for
+            if(a[i]>5) sum+=(long)a[i]; // IDE говорит, что здесь приведение типов необязательно
         }
         printArray(a);
         System.out.println("SUM5 = " + sum);
@@ -54,7 +54,7 @@ public class Main {
     }
 
     public static void fillArray(int[] a,int num){
-        for(int i=0; i<a.length;i++){
+        for(int i=0; i<a.length;i++){ // здесь можно использовать метод .fill()
             a[i]=num;
         }
         printArray(a);
