@@ -32,13 +32,43 @@ public class Main {
         System.out.println("/// ");
         System.out.println("/// Доп. задание");
         System.out.println("/// ");
-
-        int[][] b = new int[4][];
+        System.out.println("*(1) СУММА МАССИВОВ:");
+        int[][] b = new int[5][];
         b[0] = new int[] {1,2,3};
         b[1] = new int[] {1,2};
         b[2] = new int[] {3,5,-1,4,3};
         b[3] = new int[] {4,5,6,7};
+        b[4] = new int[] {1,1,1,1,1,5};
         sumOfArrays(b);
+        System.out.println("------------------------");
+
+        System.out.println("*(2) ТОЧКА В МАССИВЕ:");
+        int point;
+        for(int i=0;i<b.length;i++){
+            point = getArrayPoint(b[i]);
+            printArray(b[i],point>0?"POINT!: ":"<NONE>: ",point);
+        }
+        System.out.println("------------------------");
+
+        System.out.println("*(3) ТИП СОРТИРОВКИ МАССИВА:");
+        int orderType;
+        String orderTypeUI;
+        for(int i=0;i<b.length;i++){
+            orderType = getOrderType(b[i]);
+            orderTypeUI = orderType==1?" ASC: ":(orderType==2?"DESC: ":"NONE: ");
+            printArray(b[i],orderTypeUI);
+        }
+        System.out.println("------------------------");
+
+        System.out.println("*(4) ПЕРЕВОРОТ МАССИВА:");
+        int[] res;
+        for(int i=0;i<b.length;i++){
+            res = getReverseArray(b[i]);
+            printArray(b[i]," DIRECT: ");
+            printArray(res, "REVERSE: ");
+        }
+
+
 
     }
 
@@ -62,14 +92,16 @@ public class Main {
     }
 
 
-    public static void printArray(int[] a){
-        printArray(a,"ARRAY");
+    public static void printArray(int[] a)              {
+        printArray(a,"ARRAY", -1);
+    }
+    public static void printArray(int[] a,String label)  { printArray(a,label,   -1);
     }
 
-    public static void printArray(int[] a,String label){
+    public static void printArray(int[] a,String label,int point){
         System.out.print(label+"{");
         for(int i=0;i<a.length;i++){
-            System.out.print((i>0?",":"") + a[i]);
+            System.out.print((i>0?",":"") + (i==point?"|":"") + a[i]);
         }
         System.out.println("} ");
     }
@@ -134,8 +166,56 @@ public class Main {
             }
         }
 
-        System.out.println("---------------------");
+        System.out.println("=>");
         printArray(res,"=");
 
     }
+
+    // Возвращаемое значение:
+    // <n> - номер элемента массива, являющимся точкой в массиве, разбивающей массив на два подмножества с одинаковой суммой
+    // -1 - точка не найдена;
+    public static int getArrayPoint(int[] a){
+        long sumL, sumR;
+        int point;
+
+        point = -1;
+        sumL=0;
+        for(int i=0;i<(a.length-1);i++){
+            sumL+=a[i];
+            sumR=0;
+            for(int j=i+1;j<a.length;j++) sumR+=a[j];
+            if(sumL == sumR) {point = i+1; break;}
+        }
+
+        return point;
+    }
+
+    // Возвращаемое значение:
+    // 0 - сортировки в массиве нет
+    // 1 - массив отсортирован по возрастанию
+    // 2 - массив отсортирован по убыванию
+    public static int getOrderType(int[] a){
+        int orderType;
+
+        orderType = 0;
+        for(int i=0;i<a.length-1;i++){
+            if(a[i]==a[i+1]){ orderType = 0; break;} // сортировки нет
+            if(a[i] <a[i+1]){ if(orderType == 2) {orderType = 0; break;} orderType=1; continue;}
+            if(a[i] >a[i+1]){ if(orderType == 1) {orderType = 0; break;} orderType=2; continue;}
+        }
+
+        return orderType;
+    }
+
+    // Возвращаемое значение:
+    // int[] - ссылка на перевернутый массив относительно входного
+    public static int[] getReverseArray(int[] a){
+        int[] res;
+        res = new int[a.length];
+
+        for(int i=0;i<a.length;i++) res[a.length-i-1]=a[i];
+
+        return res;
+    }
+
 }
