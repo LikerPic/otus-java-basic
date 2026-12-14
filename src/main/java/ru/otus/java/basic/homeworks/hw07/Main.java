@@ -90,7 +90,7 @@ public class Main {
     // Результат возвращается aRes
     public static int[][] getZeroDiagonal(int[][] a){
 
-        int aRes[][];
+        int[][] aRes;
 
         aRes = new int [a.length][];
         for(int i=0;i<a.length;i++){
