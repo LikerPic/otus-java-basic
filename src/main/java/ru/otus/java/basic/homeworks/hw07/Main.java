@@ -37,7 +37,16 @@ public class Main {
         System.out.println("МАКСИМАЛЬНЫЙ ЭЛЕМЕНТ: " + getMaxEl(array));
         System.out.println("-------------------------------------------");
 
-
+        System.out.println("(5) СУММА ЭЛЕМЕНТОВ ВТОРОЙ СТРОКИ");
+        int[][] array2 = new int[][] {{10,8,-1,0,-10}};
+        System.out.println("Вариант 5.1:");
+        printMatrix(array);
+        System.out.println("Сумма 2й строки: " + getSumLine(array,1));
+        System.out.println("Вариант 5.2:");
+        printMatrix(array2);
+        // По условию метод должен вернуть -1 если 2й строки нет.
+        // По такой постановке нельзя определить "-1" - это сумма строки или отсутствие строки
+        System.out.println("Сумма 2й строки: " + getSumLine(array2,1));
     }
 
     // Возвращаемое значение:
@@ -109,4 +118,21 @@ public class Main {
 
         return res;
     }
+
+    //Вход:
+    // int[][] a - двумерный массив
+    // int line  - номер строки (начиная с 0) массива для суммирования
+    //
+    //Выход:
+    // long res - сумма элементов строки line или [-1] если строки нет
+    public static long getSumLine(int[][] a,int line) {
+        long res;
+
+        if( (a.length-1) < line) return -1; // java не поддерживает разреженные массивы, поэтому можно проверить просто на общую длину
+        res=0;
+        for(int i=0;i<a[line].length;i++) res+=a[line][i];
+
+        return res;
+    }
+
 }
