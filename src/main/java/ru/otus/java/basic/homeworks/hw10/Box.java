@@ -23,7 +23,7 @@ public class Box {
 
     // вывод статуса коробки
     public void print() {
-        System.out.printf("PRINT: коробка %s, цвет %s, содержимое: %s\n", isOpen ? "открыта" : "закрыта", color != "" ? color : "<не задан>", content != "" ? content : "<отсутствует>");
+        System.out.printf("PRINT: коробка %d л. %s, цвет %s, содержимое: %s\n", volume, isOpen ? "открыта" : "закрыта", color != "" ? color : "<не задан>", content != "" ? content : "<отсутствует>");
     }
 
     // открыть коробку
