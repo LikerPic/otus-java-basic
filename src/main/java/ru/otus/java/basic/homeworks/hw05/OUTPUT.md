@@ -1,9 +1,9 @@
 ```
-1:MORE!
-2:MORE!
-3:MORE!
-4:MORE!
-5:MORE!
+MORE!
+MORE!
+MORE!
+MORE!
+MORE!
 ------------------------
 ARRAY{1,2,3,4,5,6,7,8,9,0,-1,3,-4} 
 SUM5 = 30
@@ -63,5 +63,5 @@ REVERSE: {3,4,-1,5,3}
  DIRECT: {4,5,6,7} 
 REVERSE: {7,6,5,4} 
  DIRECT: {1,1,1,1,1,5} 
-REVERSE: {5,1,1,1,1,1} 
+REVERSE: {5,1,1,1,1,1}  
 ```

@@ -74,7 +74,7 @@ public class Main {
     public static void printLine(String line, int count) {
 
         for (int i = 0; i < count; i++) {
-            System.out.println((i + 1) + ":" + line);
+            System.out.println(line);
         }
     }
 
@@ -148,9 +148,13 @@ public class Main {
         System.out.println("SumL = " + sumL);
         System.out.println("SumR = " + sumR);
 
-        if (sumL > sumR)        { System.out.println("ЛЕВАЯ половина массива больше правой.");  }
-        else if (sumR > sumL)   { System.out.println("ПРАВАЯ половина массива больше правой."); }
-        else                    { System.out.println("Обе половины массива ОДИНАКОВЫЕ.");       }
+        if (sumL > sumR) {
+            System.out.println("ЛЕВАЯ половина массива больше правой.");
+        } else if (sumR > sumL) {
+            System.out.println("ПРАВАЯ половина массива больше правой.");
+        } else {
+            System.out.println("Обе половины массива ОДИНАКОВЫЕ.");
+        }
 
     }
 
@@ -212,9 +216,26 @@ public class Main {
 
         orderType = 0;
         for (int i = 0; i < a.length - 1; i++) {
-            if (a[i] == a[i + 1])                       { orderType = 0; break; } // сортировки нет
-            if (a[i] < a[i + 1])  { if (orderType == 2) { orderType = 0; break; } orderType = 1; continue; }
-            if (a[i] > a[i + 1])  { if (orderType == 1) { orderType = 0; break; } orderType = 2; continue; }
+            if (a[i] == a[i + 1]) {
+                orderType = 0;
+                break;
+            } // сортировки нет
+            if (a[i] < a[i + 1]) {
+                if (orderType == 2) {
+                    orderType = 0;
+                    break;
+                }
+                orderType = 1;
+                continue;
+            }
+            if (a[i] > a[i + 1]) {
+                if (orderType == 1) {
+                    orderType = 0;
+                    break;
+                }
+                orderType = 2;
+                continue;
+            }
         }
 
         return orderType;
