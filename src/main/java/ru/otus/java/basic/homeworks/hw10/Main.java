@@ -9,7 +9,10 @@ public class Main {
         User[] users = new User[10];
         short year = (short) LocalDate.now().getYear();
 
-        // Было логичным в классе User для поля года рождения использовать тип short,
+        System.out.println("///////////////////////////");
+        System.out.println("/// ПОЛЬЗОВАТЕЛИ >40 л. ///");
+        System.out.println("///////////////////////////");
+        // Было логичным в классе User для поля "год рождения" использовать тип short,
         // но расплата за это то, что приходится везде делать приведение типа при использовании литерала
         // т.к. в java не предусмотрен суффикс для чисел типа short
         users[0] = new User("Иванов",   "Иван", "Иванович",  (short) 1958, "ivanov@gmail.ai");
@@ -23,7 +26,7 @@ public class Main {
         users[8] = new User("Растов",   "Раст", "Растович",  (short) 1942, "rustov@yahoo.ai");
         users[9] = new User("Гоо",      "Го",   "Гоович",    (short) 1930, ""); // не у всех бывает email
 
-        System.out.println("Пользователи старше 40 лет:");
+
         count = 0;
         System.out.println("-------------------------------------------------------------");
         System.out.printf("| %10s| %7s| %10s| %4s|%20s|\n", "Фамилия", "Имя", "Отчество", "Г.р.", "email");
@@ -46,22 +49,21 @@ public class Main {
         System.out.println("///////////////");
 
         Box box = new Box(20, "черный");
-        box.print();
+        box.printStart();
+        box.printInfo();
         box.pull();
         box.open();
         box.pull();
         box.push("Кирпич");
-        box.print();
         box.setColor("бирюза");
         box.close();
         box.push("шар");
         box.open();
         box.push("шар");
         box.pull();
-        box.print();
         box.push("шар");
         box.close();
         box.setColor("белый");
-        box.print();
+        box.printEnd();
     }
 }
