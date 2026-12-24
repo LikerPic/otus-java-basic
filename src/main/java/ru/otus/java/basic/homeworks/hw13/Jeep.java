@@ -9,4 +9,13 @@ public class Jeep extends FuelTransport {
         super(name, TransportType.JEEP, 1000, 10);
     }
 
+    @Override
+    public boolean canTravel(RoadType roadType) {
+
+        if (roadType == RoadType.FLAT) return true;
+        if (roadType == RoadType.FOREST) return true;
+        if (roadType == RoadType.MARSH) return true;
+
+        return false;
+    }
 }

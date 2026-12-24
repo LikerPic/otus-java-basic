@@ -1,6 +1,6 @@
 package ru.otus.java.basic.homeworks.hw13;
 
-public class FuelTransport extends Transport {
+public abstract class FuelTransport extends Transport {
     private int fuelCur;       // остаток топлива
     private int fuelSpeedLoss; // расход топлива на 1 км пути
 
@@ -17,7 +17,13 @@ public class FuelTransport extends Transport {
     }
 
     @Override
-    public boolean move(int distance) {
+    public boolean move(int distance,RoadType roadType) {
+
+        // Может ли транспорт здесь ехать?
+        if (!canTravel(roadType)) {
+            //comment = tranType + " тут проехать не сможет";
+            return false;
+        }
 
         if (getDistRest() < distance) return false;
         fuelCur -= (fuelSpeedLoss * distance);

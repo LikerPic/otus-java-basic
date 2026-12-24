@@ -19,7 +19,7 @@ public abstract class Transport {
 
     public abstract int getDistRest();
 
-    public abstract boolean move(int distance);
+    public abstract boolean move(int distance, RoadType roadType);
 
 
     /**
@@ -28,34 +28,6 @@ public abstract class Transport {
      * @param roadType тип дороги
      * @return да/нет
      */
-    public boolean canTravel(RoadType roadType) {
-
-        if (tranType == TransportType.CAR) {
-            if (roadType == RoadType.FLAT) return true;
-            if (roadType == RoadType.FOREST) return false;
-            if (roadType == RoadType.MARSH) return false;
-        }
-
-        if (tranType == TransportType.BICYCLE) {
-            if (roadType == RoadType.FLAT) return true;
-            if (roadType == RoadType.FOREST) return true;
-            if (roadType == RoadType.MARSH) return false;
-        }
-
-        if (tranType == TransportType.JEEP) {
-            if (roadType == RoadType.FLAT) return true;
-            if (roadType == RoadType.FOREST) return true;
-            if (roadType == RoadType.MARSH) return true;
-        }
-
-        if (tranType == TransportType.HORSE) {
-            if (roadType == RoadType.FLAT) return true;
-            if (roadType == RoadType.FOREST) return true;
-            if (roadType == RoadType.MARSH) return false;
-        }
-
-        return false;
-    }
-
+    public abstract boolean canTravel(RoadType roadType);
 
 }

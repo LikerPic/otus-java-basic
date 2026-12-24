@@ -2,7 +2,7 @@ package ru.otus.java.basic.homeworks.hw13;
 
 public class Human {
     private String name;
-    private TransportType currentTransport;
+    private Transport currentTransport;
     private int staminaCur;       // остаток сил (у.е.)
 
     public int getStaminaCur() {
@@ -11,7 +11,7 @@ public class Human {
 
     public Human(String name, int staminaCur) {
         this.name = name;
-        this.currentTransport = TransportType.FOOT;
+        this.currentTransport = null;
         this.staminaCur = staminaCur;
     }
 
@@ -20,8 +20,10 @@ public class Human {
         return staminaSpeedLoss <= 0 ? true : (staminaCur / staminaSpeedLoss) >= distance;
     }
 
+
+
     /**
-     * Метод путешествия человека по дороге типа roadType на расстояние distance пешком
+     * Метод путешествия человека по дороге типа roadType на расстояние distance на текущем транспорте
      *
      * @param roadType
      * @param distance
@@ -31,106 +33,49 @@ public class Human {
         boolean suc;
         String comment;
 
+        String tranType = currentTransport!=null?currentTransport.getTranType().getTitle() : TransportType.FOOT.getTitle();
+
         suc = false;
-        comment = "";
-        do {
-            // Проверим, хватает ли сил у оператора
-            if (!canMoveDist(TransportType.FOOT.getOperatorStaminaSpeedLoss(), distance)) {
-                {
-                    comment = "Не хватает сил у Человека";
-                    break;
-                }
-            }
-
-            // Движемся
-            if (!move(TransportType.FOOT.getOperatorStaminaSpeedLoss(), distance)) {
-                {
-                    comment = "Сбой в Матрице...";
-                    break;
-                }
-            }
-            //Console.printEvent("MOVE","пешком ["+distance+" км]",true,"успешно прогулялся",this);
-
-            suc = true;
+        // Едем
+        if (move(distance, roadType)) {
             comment = "Путешествие удалось";
-        } while (false);
+            if(currentTransport!=null) { comment = "запас хода [" + currentTransport.getDistRest() + " км]";}
+            suc = true;
+        }
+        else {
+            comment = "Путешествие не удалось";
+        }
 
-        Console.printEvent("TRAVEL", "пешком [" + roadType.getTitle() + " " + distance + " км]", suc, comment, this);
+        Console.printEvent("TRAVEL", tranType + " [" + roadType.getTitle() + " " + distance + " км]", suc, comment, this);
 
         return suc;
     }
 
     /**
-     * Метод путешествия человека по дороге типа roadType на расстояние distance на машине car
-     *
-     * @param roadType
+     * Движение человека на текущем транспорте на расстояние distance по дороге типа roadType
      * @param distance
-     * @param vehicle
-     * @return признак успеха
+     * @param roadType
+     * @return успешность
      */
-    public boolean travel(RoadType roadType, int distance, Transport vehicle) {
-        boolean suc;
-        String comment;
-        boolean needGetOut = false;
-        String tranType = vehicle.getTranType().getTitle();
+    public boolean move(int distance, RoadType roadType) {
 
-        suc = false;
-        comment = "";
-        do {
-            // Может ли транспорт здесь ехать?
-            if (!vehicle.canTravel(roadType)) {
-                comment = tranType + " тут проехать не сможет";
-                break;
-            }
-            needGetOut = true;
+        int staminaSpeedLoss;
 
-            // Садимся на транспорт
-            if (!getOnTransport(vehicle)) {
-                comment = "Путешествие не удалось";
-                break;
-            }
+        // При движении человека тратятся силы оператора и расходуется ресурс транспорта
 
-            // Проверим, хватает ли запаса хода транспорта
-            if (vehicle.getDistRest() < distance) {
-                {
-                    comment = tranType + " не проедет весь путь";
-                    break;
-                }
-            }
-            // Проверим, хватает ли сил у оператора
-            if (!canMoveDist(vehicle.getTranType().getOperatorStaminaSpeedLoss(), distance)) {
-                {
-                    comment = "Не хватает сил у Человека";
-                    break;
-                }
-            }
+        if(currentTransport!=null){
+            staminaSpeedLoss = currentTransport.getTranType().getOperatorStaminaSpeedLoss();
+            if(!canMoveDist(staminaSpeedLoss, distance)) return false;
+            if(!currentTransport.move(distance,roadType)) return false;
+        }
+        else {
+            staminaSpeedLoss = TransportType.FOOT.getOperatorStaminaSpeedLoss();
+            if(!canMoveDist(staminaSpeedLoss, distance)) return false;
+        }
 
-            // Едем
-            if (!vehicle.move(distance) || !move(vehicle.getTranType().getOperatorStaminaSpeedLoss(), distance)) {
-                {
-                    comment = "Сбой в Матрице...";
-                    break;
-                }
-            }
-
-            //Console.printEvent("MOVE",tranType+" ["+distance+" км]",true,"запас хода ["+vehicle.getDistRest() +" км]",this);
-
-            suc = true;
-            comment = "запас хода [" + vehicle.getDistRest() + " км]";
-        } while (false);
-
-        Console.printEvent("TRAVEL", tranType + " [" + roadType.getTitle() + " " + distance + " км]", suc, comment, this);
-
-        // Слезаем с транспорта
-        if (needGetOut) getOutTransport();
-
-        return suc;
-    }
-
-    public boolean move(int staminaSpeedLoss, int distance) {
-        if (!canMoveDist(staminaSpeedLoss, distance)) return false;
-
+        // Расход сил оператора и расход ресурса транспорта должно происходить по принципу всё или ничего
         staminaCur -= (staminaSpeedLoss * distance);
+
         return true;
     }
 
@@ -145,17 +90,17 @@ public class Human {
 
         String tranType = vehicle.getTranType().getTitle();
 
-        if (this.currentTransport != TransportType.FOOT) {
-            if (this.currentTransport != vehicle.getTranType()) {
-                comment = "Нельзя пересесть на " + tranType + " из-за " + this.currentTransport.getTitle();
+        if (this.currentTransport != null) {
+            if (this.currentTransport != vehicle) {
+                comment = "Нельзя пересесть на " + vehicle.getName() + " из-за " + this.currentTransport.getName();
                 Console.printEvent("GET_ON", tranType, false, comment, this);
 
                 return false;
             }
         }
 
-        this.currentTransport = vehicle.getTranType();
-        Console.printEvent("GET_ON", tranType, true, "успешно пересел на " + tranType, this);
+        this.currentTransport = vehicle;
+        Console.printEvent("GET_ON", tranType, true, "успешно пересел на " + vehicle.getName(), this);
 
         return true;
     }
@@ -165,12 +110,12 @@ public class Human {
      */
     public void getOutTransport() {
 
-        if (this.currentTransport == TransportType.FOOT) return;
+        if (this.currentTransport == null) return;
 
-        String tranType = this.currentTransport.getTitle();
+        String tranType = this.currentTransport.getTranType().getTitle();
 
-        Console.printEvent("GET_OUT", tranType, true, "успешно сошел с " + tranType, this);
-        this.currentTransport = TransportType.FOOT;
+        Console.printEvent("GET_OUT", tranType, true, "успешно сошел с " + this.currentTransport.getName(), this);
+        this.currentTransport = null;
     }
 
 }
