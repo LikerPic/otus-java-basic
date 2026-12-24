@@ -10,11 +10,11 @@ public enum RoadType {
 
     private String title;
 
-    RoadType(String title){
+    RoadType(String title) {
         this.title = title;
     }
 
-    public String getTitle(){
+    public String getTitle() {
         return this.title;
     }
 }

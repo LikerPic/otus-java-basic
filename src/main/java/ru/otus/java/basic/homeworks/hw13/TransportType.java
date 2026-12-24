@@ -2,19 +2,19 @@ package ru.otus.java.basic.homeworks.hw13;
 
 
 /**
- * СПРАВОЧНИК - типы траспорта
+ * СПРАВОЧНИК - типы транспорта
  */
 public enum TransportType {
-    FOOT("Пешком",10),
-    CAR("Машина",0),
-    HORSE("Лошадь",5),
-    BICYCLE("Велосипед",2),
-    JEEP("Вездеход",0);
+    FOOT("Пешком", 10),
+    CAR("Машина", 0),
+    HORSE("Лошадь", 5),
+    BICYCLE("Велосипед", 3),
+    JEEP("Вездеход", 1);
 
     private String title;
     private int operatorStaminaSpeedLoss; // расход сил оператора на 1 км пути
 
-    TransportType(String title,int operatorStaminaSpeedLoss){
+    TransportType(String title, int operatorStaminaSpeedLoss) {
         this.title = title;
         this.operatorStaminaSpeedLoss = operatorStaminaSpeedLoss;
     }
