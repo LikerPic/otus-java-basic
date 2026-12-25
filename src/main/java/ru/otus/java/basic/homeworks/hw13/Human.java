@@ -97,12 +97,10 @@ public class Human {
         if (this.currentTransport == vehicle) return true;
 
         if (this.currentTransport != null) {
-            if (this.currentTransport != vehicle) {
                 comment = "Нельзя пересесть на " + vehicle.getName() + " из-за " + this.currentTransport.getName();
                 Console.printEvent("GET_ON", tranType, false, comment, this);
 
                 return false;
-            }
         }
 
         this.currentTransport = vehicle;
