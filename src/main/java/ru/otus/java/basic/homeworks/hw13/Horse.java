@@ -17,14 +17,20 @@ public class Horse extends Transport {
     }
 
     @Override
-    public boolean move(int distance, RoadType roadType) {
+    public boolean move(int distance, RoadType roadType, StringBuilder msg) {
+
+        msg.setLength(0);
+        if (distance <= 0) return false;
 
         // Может ли транспорт здесь ехать?
         if (!canTravel(roadType)) {
-            //comment = tranType + " тут проехать не сможет";
+            msg.append(getTranType().getTitle() + " тут проехать не сможет");
             return false;
         }
-        if (getDistRest() < distance) return false;
+        if (getDistRest() < distance) {
+            msg.append(getTranType().getTitle() + " не хватает сил");
+            return false;
+        }
         staminaCur -= (staminaSpeedLoss * distance);
 
         return true;

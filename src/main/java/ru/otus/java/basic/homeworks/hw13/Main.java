@@ -48,27 +48,6 @@ public class Main {
             if(section[3]>0) human.getOutTransport();                       // сходим с транспорта
         }
 
-        /*
-        human.travel(RoadType.FLAT,   40, car);     human.getOutTransport();
-        human.travel(RoadType.FLAT,   15, bike);
-        human.travel(RoadType.FOREST, 10, car);
-        human.travel(RoadType.FOREST, 10, horse);
-        human.travel(RoadType.MARSH,  5,  horse);
-        human.travel(RoadType.MARSH,  5,  jeep);
-        human.travel(RoadType.MARSH,  15);
-        human.travel(RoadType.FOREST, 15);
-        human.travel(RoadType.FLAT,   40);
-        human.travel(RoadType.FLAT,   150, car);
-        human.travel(RoadType.FOREST, 5);
-        human.travel(RoadType.FLAT,   5, bike);
-        human.travel(RoadType.FLAT,   5, jeep);
-        human.travel(RoadType.FLAT,   15, car);
-        human.travel(RoadType.FLAT,   15);
-        human.travel(RoadType.FLAT,   15, bike);
-        human.travel(RoadType.FLAT,   10, car);
-        */
-
-
         Console.infoEnd();
     }
 }

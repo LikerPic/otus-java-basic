@@ -1,6 +1,6 @@
 package ru.otus.java.basic.homeworks.hw13;
 
-public abstract class Transport {
+public abstract class Transport implements InterfaceTransport {
     private String name;            // наименование транспорта
     private TransportType tranType; // тип транспорта
 
@@ -19,7 +19,7 @@ public abstract class Transport {
 
     public abstract int getDistRest();
 
-    public abstract boolean move(int distance, RoadType roadType);
+    public abstract boolean move(int distance, RoadType roadType, StringBuilder msg);
 
 
     /**

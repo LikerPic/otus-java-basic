@@ -21,7 +21,6 @@ public class Human {
     }
 
 
-
     /**
      * Метод путешествия человека по дороге типа roadType на расстояние distance на текущем транспорте
      *
@@ -32,18 +31,20 @@ public class Human {
     public boolean travel(RoadType roadType, int distance) {
         boolean suc;
         String comment;
+        StringBuilder msg = new StringBuilder("");
 
-        String tranType = currentTransport!=null?currentTransport.getTranType().getTitle() : TransportType.FOOT.getTitle();
+        String tranType = currentTransport != null ? currentTransport.getTranType().getTitle() : TransportType.FOOT.getTitle();
 
         suc = false;
         // Едем
-        if (move(distance, roadType)) {
+        if (move(distance, roadType, msg)) {
             comment = "Путешествие удалось";
-            if(currentTransport!=null) { comment = "запас хода [" + currentTransport.getDistRest() + " км]";}
+            if (currentTransport != null) {
+                comment = "запас хода [" + currentTransport.getDistRest() + " км]";
+            }
             suc = true;
-        }
-        else {
-            comment = "Путешествие не удалось";
+        } else {
+            comment = "Путешествие не удалось: " + msg;
         }
 
         Console.printEvent("TRAVEL", tranType + " [" + roadType.getTitle() + " " + distance + " км]", suc, comment, this);
@@ -53,24 +54,27 @@ public class Human {
 
     /**
      * Движение человека на текущем транспорте на расстояние distance по дороге типа roadType
+     *
      * @param distance
      * @param roadType
      * @return успешность
      */
-    public boolean move(int distance, RoadType roadType) {
+    public boolean move(int distance, RoadType roadType, StringBuilder msg) {
 
         int staminaSpeedLoss;
 
+        msg.setLength(0);
+        if (distance <= 0) return false;
+
         // При движении человека тратятся силы оператора и расходуется ресурс транспорта
 
-        if(currentTransport!=null){
+        if (currentTransport != null) {
             staminaSpeedLoss = currentTransport.getTranType().getOperatorStaminaSpeedLoss();
-            if(!canMoveDist(staminaSpeedLoss, distance)) return false;
-            if(!currentTransport.move(distance,roadType)) return false;
-        }
-        else {
+            if (!canMoveDist(staminaSpeedLoss, distance)) {msg.append("у человека не хватило сил"); return false;}
+            if (!currentTransport.move(distance, roadType, msg)) return false;
+        } else {
             staminaSpeedLoss = TransportType.FOOT.getOperatorStaminaSpeedLoss();
-            if(!canMoveDist(staminaSpeedLoss, distance)) return false;
+            if (!canMoveDist(staminaSpeedLoss, distance)) {msg.append("у человека не хватило сил"); return false;}
         }
 
         // Расход сил оператора и расход ресурса транспорта должно происходить по принципу всё или ничего
@@ -89,6 +93,8 @@ public class Human {
         String comment;
 
         String tranType = vehicle.getTranType().getTitle();
+
+        if (this.currentTransport == vehicle) return true;
 
         if (this.currentTransport != null) {
             if (this.currentTransport != vehicle) {
